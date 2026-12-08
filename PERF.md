@@ -89,6 +89,12 @@ build rather than the revision, which is itself the most actionable finding here
   `509eef06` reads 10.22–10.56 ms against 10.34–10.70 for the old pin, with the bodies it
   refuses down from 202 to 4 and `call-outer` from 32.6 to 19.7 ns/iter (Appendix F).
 
+- **The `ad552a91` splice win was a miscompile, and `0ed9df89` fixes it.** The optimizing tier rewrites
+  a callee's env-resolved `IdentLoad` to `GlobalLoad`, but the helper behind `GlobalLoad` read the
+  global *object*: a top-level `const`/`let` lives in the global declarative record, so the spliced
+  read returned `undefined` and `terrainHeight`'s `if (!TERRAIN_MESH_OK) return 0` drew the herd at
+  `y = 0`. The fix resolves at the global environment; the splice, and its win, stay (Appendix G).
+
 ## 1. What was measured, and how
 
 | | |
@@ -2165,3 +2171,59 @@ sides controlled); the `509eef06` column is a `git` build. The corpus does not m
 - **The phase table cannot see a verdict, and the cache policy never runs here.** 202 bodies refused
   versus 4 is invisible in the frame, and `evicted` is 0 on every pin — ~360 bodies against a cap of
   1024 — so the eviction policy is not this game's cost.
+
+## Appendix G — the spliced lexical-global fix (`0ed9df89`)
+
+`0ed9df89` is one commit on top of `ad552a91`, and it is the only pin move here that changes a
+*result* rather than a speed. The inline-record win Appendix F measured was real, but it was
+miscompiling the scene: the frame was faster because a spliced `terrainHeight` returned 0 and the
+herd was drawn at `y = 0`. `the_observations_cover_the_run` (the bots-on-the-terrain check) caught
+it; `9fee0baf` passes it.
+
+### The bug
+
+The optimizing tier rewrites a callee's env-resolved `IdentLoad` to the env-independent `GlobalLoad`
+once `Callee::globals_unshadowed` proves the names resolve at the global environment. But
+`load_global_value`, the helper behind `GlobalLoad`, resolved through `global_reference`, which
+builds a reference on the global *object*. A top-level `let`/`const` lives in the global
+**declarative** record, not on the object, so the spliced read returned `undefined`; the scene's
+`terrainHeight` is `if (!TERRAIN_MESH_OK) return 0`, so every bot's ground came back 0.
+
+The standalone repro (now `opt_tier_spliced_lexical_global_branch_matches_the_interpreter` in
+Slag's `crates/jit`) is a callee with that early return behind a top-level `const`, spliced into a
+one-loop caller: default **22.533** against the interpreter's **310.8**; `SLAG_INLINE=0`,
+`SLAG_OPT=0` and `SLAG_INLINE_RECORD=0` pass. (`SLAG_TIER_GATE=0` fails too; on the goats scene it
+is the terrain grid's `TypeError: Cannot set properties of null` rather than the herd.) The same
+test with the flag as a `var` passes — the trigger is the **lexical** binding, not the branch.
+
+### The fix
+
+`load_global_value` now resolves the name at the **global environment record** (object or
+declarative) and warms the JIT cell the way `load_ident` does: an object binding records its
+property slot, a declarative binding its binding index (load-only, invalidated by the global env's
+generation bump). The inliner's rewrite is unchanged, so the splice — and the win — stay.
+
+### The frame
+
+Interleaved, release, git dependency, thin LTO/1 CU, dry 48 s windows, 240-frame windows:
+
+| build | phases ms r1 / r2 | `boundary` r1 / r2 | fps |
+| --- | ---: | ---: | ---: |
+| `9fee0baf` | 15.90 / 15.46 | 1.18 / 1.23 | 59 |
+| `ad552a91` (miscompiled) | 11.61 / 11.65 | 5.04 / 5.11 | 59–60 |
+| **`0ed9df89`** | **11.12 / 10.20** | 5.61 / 6.18 | 59 |
+
+Old against fixed is the pair to read: both draw the herd on the terrain. `ad552a91`'s bots are at
+`y = 0`, so its scene diverges (and a comparison including it is indicative only). The groups move
+together: `update` 8.2–8.6 → 5.3–5.7 ms, `shadow` 2.2–2.4 → 1.6–1.7, `draw` 4.86 → 3.4–3.6. This
+session's machine read the old pin ~1.5 ms slower than the pair in Appendix F (15.5–15.9 against
+~14.0), so the absolute level is not comparable across sessions; the interleaved direction is. The
+frame is at vsync throughout — the win is headroom, not fps.
+
+### What it leaves
+
+- **A spliced read is exact only if the helper reads what the callee's env reads.** `GlobalLoad`
+  means "the global identifier", not "a global-object property"; a top-level `let`/`const` is the
+  case that separates them. The standalone test is the gate.
+- **The inline-record win is now correct.** `0ed9df89` keeps the ~2 ms the splice bought and the
+  herd stands on the terrain.
