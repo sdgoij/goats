@@ -1450,7 +1450,14 @@ impl ModHost {
         // goes here and is answered by the scene's own `Callable`. One capability for the
         // lot, on `__goatsDraw`'s pattern -- a JSON request and a JSON answer, so the two
         // ends agree on a shape and the surface can grow on the scene's side alone.
-        let scene_call = self.scene_call.clone();
+        //
+        // A `Weak`, not a clone: the closure lives in the engine's heap, whose live boxes
+        // the *thread* tears down -- and on this platform that happens after Godot has
+        // deinitialized gdext, so a strong reference here would be the last owner of a
+        // `Callable` at process exit, and dropping it then calls into an engine that is
+        // gone (`thread local panicked on drop`). The scene's own reference owns it and
+        // goes on the scene tree's teardown, while the engine still answers.
+        let scene_call = Rc::downgrade(&self.scene_call);
         context
             .register_fn(
                 "__goatsCall",
@@ -1466,8 +1473,11 @@ impl ModHost {
                         .unwrap_or_default();
                     // The `Callable` is taken out of the borrow before the call, because the
                     // scene's own code runs inside it and a re-entrant `set_scene_call` would
-                    // otherwise find the cell borrowed.
-                    let callable = scene_call.borrow().clone();
+                    // otherwise find the cell borrowed. The upgraded `Rc` is held for the
+                    // call, so a host torn down *by* the call still keeps the cell it was
+                    // borrowed from alive.
+                    let cell = scene_call.upgrade();
+                    let callable = cell.as_ref().and_then(|cell| cell.borrow().clone());
                     let answer = match callable {
                         Some(callable) if callable.is_valid() => {
                             let result = callable.callv(&varray![name, args]);
