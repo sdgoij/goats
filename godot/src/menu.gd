@@ -250,7 +250,7 @@ static func continue_label(frames: int) -> String:
 func _main_layout(view_size: Vector2) -> Array:
 	var x: float = round((view_size.x - MAIN_W) / 2.0)
 	var y: float = round((view_size.y - MAIN_H) / 2.0)
-	var out: Array = [{"kind": "panel", "rect": Rect2(x, y, MAIN_W, MAIN_H), "text": "Slag goat"}]
+	var out: Array = [{"kind": "panel", "rect": Rect2(x, y, MAIN_W, MAIN_H), "text": "Goats"}]
 	var bx: float = x + MAIN_SIDE
 	var bw: float = MAIN_W - MAIN_SIDE * 2.0
 	var by: float = y + MAIN_TOP

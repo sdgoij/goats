@@ -1,6 +1,6 @@
 # Godot
 
-`godot/` is the Godot project for the port of the Slag Goat sandbox. It holds
+`godot/` is the Godot project for the port of the Goats sandbox. It holds
 **only Godot-specific content**: the project, the scenes, the GDScript, the
 assets, and the GDExtension descriptor. The Rust behind the extension is a
 member of the root workspace at `crates/godot` (see below), and `PORT.md` is the
@@ -521,7 +521,7 @@ Godot --headless --path godot --export-release "Linux x86_64"   dist/goats
 ```
 
 The client is **`goats`** -- the same name the raylib client's binary has, and `goats.exe` on
-Windows: the export's output path is what names the binary, not the project's own "Slag Goat".
+Windows: the export's output path is what names the binary, not the project's own "Goats".
 Beside it the export writes its `.pck` (the preset leaves `embed_pck` off), the extension library the
 descriptor names for that platform (`goats_godot.dll`, `libgoats_godot.so`) copied in, and, on
 Windows, `goats.console.exe`, the preset's console wrapper.

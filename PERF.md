@@ -1,4 +1,4 @@
-# Frame-cost profile — Slag Goat on Slag
+# Frame-cost profile — Goats on Slag
 
 Where a frame's time actually goes, measured in the running client, and what that
 says about optimising the engine. Two engine revisions were compared because the

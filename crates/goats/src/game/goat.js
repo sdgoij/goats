@@ -752,7 +752,7 @@ function drawLoading() {
     const w = 420;
     const x = Math.round((sw - w) / 2);
     const y = Math.round(sh / 2);
-    rl.drawText("Slag goat", x, y - 64, 40, rl.RAYWHITE);
+    rl.drawText("Goats", x, y - 64, 40, rl.RAYWHITE);
     if (typeof rl.guiProgressBar === "function") {
         rl.guiProgressBar(x, y, w, 24, "", "Loading", loadStep, 0, loadTotal > 0 ? loadTotal : 1);
     } else {
@@ -782,7 +782,7 @@ function sceneInit() {
     rl.initWindow(
         width,
         height,
-        "Slag goat - walk / run / jump / sleep"
+        "Goats - walk / run / jump / sleep"
     );
     rl.setTargetFPS(60);
     // ESC is ours now: it opens the menu instead of closing the window.

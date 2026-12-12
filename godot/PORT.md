@@ -1,4 +1,4 @@
-# Porting Slag Goat to Godot — plan
+# Porting Goats to Godot — plan
 
 **Status:** architecture decided, scaffold landed. The Godot project is `godot/`;
 the GDExtension is `crates/godot`. What runs today is the two verification gates

@@ -43,7 +43,7 @@ function mainMenu(sw, sh) {
     const w = 300, h = 350;
     const x = Math.round((sw - w) / 2);
     const y = Math.round((sh - h) / 2);
-    widget('panel', 'Slag goat', x, y, w, h);
+    widget('panel', 'Goats', x, y, w, h);
     const bx = x + 30, bw = w - 60, bh = 34;
     let by = y + 46;
     const labels = [S.frames > 0 ? 'Continue' : 'Play', 'Settings', 'Mods', 'Keymap', 'Console'];

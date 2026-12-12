@@ -98,7 +98,7 @@ function drawMainMenu(sw, sh) {
     const h = 350;
     const x = Math.round((sw - w) / 2);
     const y = Math.round((sh - h) / 2);
-    rl.guiPanel(x, y, w, h, "Slag goat");
+    rl.guiPanel(x, y, w, h, "Goats");
     const bx = x + 30;
     const bw = w - 60;
     const bh = 34;

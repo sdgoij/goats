@@ -92,7 +92,7 @@ impl Info {
              <head>\n\
              <meta charset=\"utf-8\">\n\
              <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-             <title>Slag Goat session</title>\n\
+             <title>Goats session</title>\n\
              <style>\n\
              body {{ font: 16px/1.5 system-ui, sans-serif; margin: 3rem auto; max-width: 40rem; padding: 0 1rem; }}\n\
              pre {{ background: #f4f4f5; padding: .75rem; overflow-x: auto; }}\n\
@@ -102,7 +102,7 @@ impl Info {
              </style>\n\
              </head>\n\
              <body>\n\
-             <h1>Slag Goat session</h1>\n\
+             <h1>Goats session</h1>\n\
              <p>Players connected: <strong>{clients}</strong></p>\n\
              <p>Protocol version: <strong>{protocol}</strong></p>\n\
              <p>Paste this into the client's console as \

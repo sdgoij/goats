@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Slag Goat"
-config/description="Godot port of the Slag Goat sandbox (see PORT.md)."
+config/name="Goats"
+config/description="Godot port of the Goats sandbox (see PORT.md)."
 run/main_scene="res://scenes/herd.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
@@ -22,7 +22,7 @@ driver/enable_input.web=false
 
 [dotnet]
 
-project/assembly_name="Slag Goat"
+project/assembly_name="Goats"
 
 [editor_plugins]
 

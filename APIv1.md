@@ -1,4 +1,4 @@
-# Slag Goat — Mod API v1
+# Goats — Mod API v1
 
 > **Status:** draft specification for M14. Nothing here is implemented yet; this
 > is the contract the modding milestone is built against. The scene is

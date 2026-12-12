@@ -542,7 +542,7 @@
             if (line.indexOf('speed ') >= 0) speedText = line;
             else if (line.indexOf('health ') >= 0) statsText = line;
             else if (line.indexOf('wind ') >= 0) weatherText = line;
-            else if (line.indexOf('Slag goat') >= 0) splashTitle = true;
+            else if (line.indexOf('Goats') >= 0) splashTitle = true;
             else if (line.indexOf('loading ') >= 0) splashStep = line;
         },
     });

@@ -1,4 +1,4 @@
-# Slag Goat — Plugin ABI v1 (proposal)
+# Goats — Plugin ABI v1 (proposal)
 
 **Status:** a proposal with a landed proof, not a shipped feature. No crate loads
 a plugin yet; the fixtures in `fixtures/wasm/` are driven by one test,

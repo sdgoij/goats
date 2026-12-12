@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Slag Goat</title>
+    <title>Goats</title>
     <style>
       /* The shell around the client. The game draws into a canvas in a 16:9
          stage, about the width of a YouTube player; everything else on this
@@ -576,16 +576,16 @@
   </head>
   <body>
     <header class="bar">
-      <div class="brand"><span class="dot"></span> SLAG GOAT</div>
+      <div class="brand"><span class="dot"></span> GOATS</div>
       <div class="controls">
         <label class="field">
           Client
           <select id="client" aria-label="Client">
-            <option value="godot" selected>Godot (WebAssembly)</option>
+            <option value="godot" selected>Godot</option>
             <!-- Enabled by the probe below when `reference/index.html` exists;
                  a Godot-only package leaves it disabled rather than offering
                  a 404. -->
-            <option value="reference" disabled>Reference (raylib / WASM)</option>
+            <option value="reference" disabled>Raylib</option>
           </select>
         </label>
         <button id="mods-toggle" aria-expanded="false" aria-controls="panel">Mod editor</button>
@@ -607,7 +607,7 @@
           </div>
         </div>
         <p class="caption">
-          <span id="client-name">Godot client</span>
+          <span id="client-name">Godot</span>
           <a id="open-tab" href="client/index.html" target="_blank" rel="noopener">open in a new tab</a>
         </p>
       </section>
@@ -732,8 +732,8 @@
     </section>
 
     <footer>
-      Clients: <a href="https://godotengine.org/" target="_blank" rel="noopener">Godot</a> (WebAssembly)
-      &middot; Reference (raylib / WASM) &middot; mods run on
+      Clients: <a href="https://godotengine.org/" target="_blank" rel="noopener">Godot</a>
+      &middot; <a href="https://www.raylib.com/" target="_blank" rel="noopener">Raylib</a> &middot; mods run on
       <a href="https://github.com/sdgoij/slag" target="_blank" rel="noopener">Slag</a>.
     </footer>
 
@@ -749,8 +749,8 @@
       // is a fresh URL. The Godot export's pack gets its own stamp in `mainPack`.
       const BUILD = "__BUILD__";
       const CLIENTS = {
-        godot: { label: "Godot client", page: "client/index.html", boot: bootGodot },
-        reference: { label: "Reference client", page: "reference/index.html", boot: bootReference },
+        godot: { label: "Godot", page: "client/index.html", boot: bootGodot },
+        reference: { label: "Raylib", page: "reference/index.html", boot: bootReference },
       };
 
       const select = document.getElementById("client");
