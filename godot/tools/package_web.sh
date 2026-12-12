@@ -97,7 +97,11 @@ echo "package_web.sh: exporting Web -> $out/client/"
 # and mounts it at the same name in its virtual FS, so `--main-pack` still
 # resolves).
 if grep -q 'const GODOT_CONFIG = {' "$out/client/index.html"; then
-    sed -i "s|const GODOT_CONFIG = {|const GODOT_CONFIG = {\"mainPack\":\"index.pck?v=$stamp\",|" "$out/client/index.html"
+    # A temp file and a move rather than `sed -i`: BSD sed's `-i` takes the
+    # backup extension as its argument, and CI's GNU sed would read the script
+    # as the extension. Both accept this.
+    sed "s|const GODOT_CONFIG = {|const GODOT_CONFIG = {\"mainPack\":\"index.pck?v=$stamp\",|" "$out/client/index.html" > "$out/client/index.html.tmp" \
+        && mv "$out/client/index.html.tmp" "$out/client/index.html"
 else
     echo "package_web.sh: unexpected export shell; cannot stamp the pack URL" >&2
     exit 1
@@ -119,7 +123,8 @@ fi
 cp "$godot_dir/web/index.html" "$out/index.html"
 # The shell's client URLs carry the same stamp, so a rebuilt client is a new URL
 # and the browser does not hand back yesterday's module.
-sed -i "s/__BUILD__/$stamp/g" "$out/index.html"
+sed "s/__BUILD__/$stamp/g" "$out/index.html" > "$out/index.html.tmp" \
+    && mv "$out/index.html.tmp" "$out/index.html"
 echo "package_web.sh: shell -> $out/index.html ($stamp)"
 
 # The raylib client's own browser build (`web/build.sh client`). It is a
