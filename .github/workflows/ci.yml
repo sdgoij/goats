@@ -252,9 +252,24 @@ jobs:
         shell: bash
         run: |
           cargo build --release -p server
+          # TEMPORARY instrumentation, for one bug: on the win25-vs2026 20261207 image `death`
+          # printed its OK and then died in engine shutdown (exit 139) before it reached the leak
+          # report the engine prints on a clean exit -- one run in two so far, Windows only, and
+          # not reproducible in eight local runs. `--verbose` is the only thing Godot says about
+          # what it was still holding when it goes, so the two scene modes run through a wrapper
+          # that adds it and every mode's output is kept for the artifact. Delete this once the
+          # crash has been caught: it is log noise otherwise.
+          printf '#!/bin/sh\nexec "%s" --verbose "$@"\n' "$GODOT_BIN" > target/godot-verbose
+          chmod +x target/godot-verbose
+          engine=$GODOT_BIN
           for mode in join refuse herd pair death hostdeath pull offline; do
+            case "$mode" in
+              herd|death) GODOT_BIN=$PWD/target/godot-verbose ;;
+              *) GODOT_BIN=$engine ;;
+            esac
+            export GODOT_BIN
             echo "::group::interop.sh $mode"
-            sh godot/tools/interop.sh "$mode"
+            sh godot/tools/interop.sh "$mode" 2>&1 | tee "target/session-$mode.log"
             echo "::endgroup::"
           done
       # The extension and every gate log, so a red run can be read without reproducing it.
@@ -266,6 +281,7 @@ jobs:
           path: |
             godot/addons/goats_godot/bin/
             target/gate-logs/
+            target/*.log
           if-no-files-found: ignore
 
   # The browser client: the GDExtension as an Emscripten side module, Godot's
