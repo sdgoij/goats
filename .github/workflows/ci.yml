@@ -164,9 +164,11 @@ jobs:
   #
   # The steps are `sh` on all three runners rather than `sh` on Linux and PowerShell on Windows: the
   # gates are POSIX scripts, and the Windows runner's Git Bash translates the paths Godot (a native
-  # binary) is handed -- the same reason the port is developed under MSYS. `timeout`, `unzip`,
-  # `sha256sum` and `cygpath` all come with it; on Linux `unzip` is installed below, and the
-  # `unzip`/`tar` fallbacks cover a runner that has only one of them.
+  # binary) is handed -- the same reason the port is developed under MSYS. `timeout`, `sha256sum` and
+  # `cygpath` come with it, but `unzip` no longer does: Git for Windows 2.56.1.windows.2 dropped it,
+  # and the `tar` Git Bash resolves is GNU tar, which cannot read a zip. So both platforms install
+  # it up front -- on Linux with the rest of the build dependencies, on Windows on its own -- and
+  # every extraction below is a plain `unzip`.
   godot:
     name: Godot client (${{ matrix.name }})
     needs: [test, scene]
@@ -209,6 +211,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake pkg-config clang libclang-dev unzip
+      # `unzip` for the engine download below, on Windows as well as Linux. Git Bash brought it
+      # until Git for Windows 2.56.1.windows.2 dropped it (`win25-vs2026` 20261207 is the first
+      # image without it), and nothing else in that shell reads a zip. Installed, not discovered: a
+      # runner short of it should fail here, not later at `tar: This does not look like a tar
+      # archive`. Chocolatey is on every windows-latest image.
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install unzip -y --no-progress
       # The engine every gate is run by, by release *and* digest. `--headless` is the whole of the
       # need: a gate is a `SceneTree` script, and Godot's build links nothing but the C library --
       # the display, audio and input drivers are all `dlopen`ed -- so no X, no GPU and no extra
@@ -219,11 +230,7 @@ jobs:
           curl -fsSLo godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/${{ matrix.asset }}"
           echo "${{ matrix.sha256 }}  godot.zip" | sha256sum -c -
           mkdir -p godot-bin
-          if command -v unzip >/dev/null 2>&1; then
-            unzip -q godot.zip -d godot-bin
-          else
-            tar -xf godot.zip -C godot-bin
-          fi
+          unzip -q godot.zip -d godot-bin
           chmod +x "godot-bin/${{ matrix.exe }}"
           echo "GODOT_BIN=$PWD/godot-bin/${{ matrix.exe }}" >> "$GITHUB_ENV"
           "godot-bin/${{ matrix.exe }}" --version
@@ -753,6 +760,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake pkg-config clang libclang-dev unzip
+      # The engine download and the templates below are both zips, so this job needs `unzip` on
+      # Windows for the same reason the `godot` job does.
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install unzip -y --no-progress
       # The editor that does the export, by release and digest: a CI run that silently picked up a
       # different engine would be building against something the port is not written for.
       - name: Install Godot
@@ -761,11 +774,7 @@ jobs:
           curl -fsSLo godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/${{ matrix.asset }}"
           echo "${{ matrix.sha256 }}  godot.zip" | sha256sum -c -
           mkdir -p godot-bin
-          if command -v unzip >/dev/null 2>&1; then
-            unzip -q godot.zip -d godot-bin
-          else
-            tar -xf godot.zip -C godot-bin
-          fi
+          unzip -q godot.zip -d godot-bin
           chmod +x "godot-bin/${{ matrix.exe }}"
           echo "GODOT_BIN=$PWD/godot-bin/${{ matrix.exe }}" >> "$GITHUB_ENV"
           "godot-bin/${{ matrix.exe }}" --version
@@ -788,11 +797,7 @@ jobs:
           echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  templates.tpz" | sha256sum -c -
           rm -rf templates t
           mkdir -p t
-          if command -v unzip >/dev/null 2>&1; then
-            unzip -q templates.tpz -d t
-          else
-            tar -xf templates.tpz -C t
-          fi
+          unzip -q templates.tpz -d t
           if [ "$RUNNER_OS" = "Windows" ]; then
             dir="$HOME/AppData/Roaming/Godot/export_templates/4.7.2.stable"
           else
