@@ -94,6 +94,13 @@ bytes = "1"
 # root, which is why it lives here rather than in `crates/android`.
 [patch.crates-io]
 raylib-sys = { git = "https://github.com/sdgoij/raylib-rs", branch = "feature/slag" }
+# gdext 0.5.6's new `RustVariant` asserts its layout matches `OpaqueVariant`, but
+# `Opaque` is `align(4)` on 32-bit targets while Godot's `Variant` is `alignas(8)`
+# -- so the wasm build fails the assert. This is upstream issue #1731, fixed by
+# PR #1732 (`OpaqueAlign8` for `Variant`, `Callable`, `Signal`). Patch `godot` to
+# that PR's head (the whole gdext workspace for one source, so its internal path
+# deps and feature unification stay intact); drop this once 0.5.7 ships it.
+godot = { git = "https://github.com/wlsnmrk/godot-rust-gdext", rev = "c0b25df3fe28b1792455c542476f7b6ed0316301" }
 
 # The release profile the game is measured with. One codegen unit on purpose:
 # with the default 16, the same source lands in different codegen-unit partitions
