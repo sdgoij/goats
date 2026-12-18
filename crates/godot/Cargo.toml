@@ -35,9 +35,10 @@ web = [
 ]
 
 [dependencies]
-# `api-4-7` selects the bundled Godot 4.7 extension API. Without it, gdext looks
-# for a Godot binary to dump `extension_api.json` from at build time, which a
-# build machine may not have.
+# `api-4-7` selects the bundled extension API level (the newest gdext ships;
+# 0.5.6 runs against Godot 4.8 on it). Without it, gdext looks for a Godot
+# binary to dump `extension_api.json` from at build time, which a build machine
+# may not have.
 godot = { workspace = true, features = ["api-4-7"] }
 
 # The mod loader: discovery, manifest validation, ordering and asset reads. Pure

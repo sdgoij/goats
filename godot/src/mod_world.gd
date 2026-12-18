@@ -311,9 +311,9 @@ func _built_in_scene(asset_name: String) -> PackedScene:
 	print("mod: ", asset_name, " is not a scene this build can instance")
 	return null
 
-## A node's own metadata, or `default` when it has none. `Object.get_meta` reports an error for
-## a key that is absent even when it is handed a default (Godot 4.7), and this file asks for
-## both of its keys on nodes that may not have them yet.
+## A node's own metadata, or `default` when it has none. `Object.get_meta` reported an error for
+## a key that is absent even when it was handed a default through Godot 4.7, and this file asks
+## for both of its keys on nodes that may not have them yet.
 static func _meta(node: Object, key: String, fallback: Variant) -> Variant:
 	return node.get_meta(key) if node.has_meta(key) else fallback
 
@@ -400,7 +400,7 @@ func _build_mesh(data: Dictionary) -> ArrayMesh:
 		arrays[Mesh.ARRAY_TEX_UV] = _vec2s(uvs)
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	# `add_surface_from_arrays` returns nothing on 4.7, so the answer is whether a surface is
+	# `add_surface_from_arrays` returns nothing, so the answer is whether a surface is
 	# there -- which is also the question, since a mesh with no surface draws nothing.
 	if mesh.get_surface_count() != 1:
 		print("mod: a mesh the mod built would not add a surface")

@@ -1,92 +1,100 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3 uid="uid://dufvkdgsnep2x"]
 
-[ext_resource type="Script" path="res://src/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://src/herd.gd" id="2_herd"]
-[ext_resource type="Script" path="res://src/terrain_mesh.gd" id="3_terrain"]
-[ext_resource type="Script" path="res://src/grass.gd" id="4_grass"]
-[ext_resource type="Script" path="res://src/player_goat.gd" id="5_goat"]
-[ext_resource type="Script" path="res://src/hud.gd" id="6_hud"]
-[ext_resource type="Script" path="res://src/explosions.gd" id="7_explosions"]
-[ext_resource type="Script" path="res://src/celestial.gd" id="8_celestial"]
-[ext_resource type="Script" path="res://src/rain.gd" id="9_rain"]
-[ext_resource type="Script" path="res://src/water_mesh.gd" id="10_water"]
-[ext_resource type="Script" path="res://src/bots.gd" id="11_bots"]
-[ext_resource type="Script" path="res://src/water_splash.gd" id="12_splash"]
-[ext_resource type="Script" path="res://src/peers.gd" id="13_peers"]
-[ext_resource type="Script" path="res://src/audio.gd" id="14_audio"]
-[ext_resource type="Script" path="res://addons/sky_3d/src/Sky3D.gd" id="15_sky3d"]
-[ext_resource type="Script" path="res://addons/sky_3d/src/SkyDome.gd" id="16_skydome"]
-[ext_resource type="Script" path="res://addons/sky_3d/src/TimeOfDay.gd" id="17_tod"]
-[ext_resource type="Script" path="res://src/cloud_layer.gd" id="18_clouds"]
+[ext_resource type="Script" uid="uid://dattubhlsxx8f" path="res://src/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://d01n0l44ku3u3" path="res://src/herd.gd" id="2_herd"]
+[ext_resource type="Script" uid="uid://bbjx5pcwqxtl" path="res://src/terrain_mesh.gd" id="3_terrain"]
+[ext_resource type="Script" uid="uid://dgie6koq75e65" path="res://src/grass.gd" id="4_grass"]
+[ext_resource type="Script" uid="uid://cjgqjdumk8k5b" path="res://src/player_goat.gd" id="5_goat"]
+[ext_resource type="Script" uid="uid://d4nr6qpyrokyt" path="res://src/hud.gd" id="6_hud"]
+[ext_resource type="Script" uid="uid://ram5or4vx3ll" path="res://src/explosions.gd" id="7_explosions"]
+[ext_resource type="Script" uid="uid://bissq6orr6slu" path="res://src/celestial.gd" id="8_celestial"]
+[ext_resource type="Script" uid="uid://pi7s8or8105s" path="res://src/rain.gd" id="9_rain"]
+[ext_resource type="Script" uid="uid://cniahaovbt3i2" path="res://src/water_mesh.gd" id="10_water"]
+[ext_resource type="Script" uid="uid://vcxl2yuhtwm" path="res://src/bots.gd" id="11_bots"]
+[ext_resource type="Script" uid="uid://ddyb1c40wmf5c" path="res://src/water_splash.gd" id="12_splash"]
+[ext_resource type="Script" uid="uid://cklsu3os250dd" path="res://src/peers.gd" id="13_peers"]
+[ext_resource type="Script" uid="uid://dmf1nlvnnfhn" path="res://src/audio.gd" id="14_audio"]
+[ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="15_sky3d"]
+[ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="16_skydome"]
+[ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="17_tod"]
+[ext_resource type="Script" uid="uid://dqq2flm3qlqaw" path="res://src/cloud_layer.gd" id="18_clouds"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 2
 ambient_light_source = 2
-ambient_light_energy = 1.0
 
-[node name="Game" type="Node3D"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_1"]
+
+[node name="Game" type="Node3D" unique_id=261279417]
 script = ExtResource("1_main")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=442076831]
 environment = SubResource("Environment_1")
 script = ExtResource("15_sky3d")
 
-[node name="SunLight" type="DirectionalLight3D" parent="WorldEnvironment"]
+[node name="SunLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=625150091]
 shadow_enabled = true
 
-[node name="MoonLight" type="DirectionalLight3D" parent="WorldEnvironment"]
+[node name="MoonLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1583845677]
 shadow_enabled = true
 
-[node name="SkyDome" type="Node" parent="WorldEnvironment"]
+[node name="SkyDome" type="Node" parent="WorldEnvironment" unique_id=1931775584]
 script = ExtResource("16_skydome")
 
-[node name="TimeOfDay" type="Node" parent="WorldEnvironment"]
+[node name="TimeOfDay" type="Node" parent="WorldEnvironment" unique_id=1241930174]
 script = ExtResource("17_tod")
 dome_path = NodePath("../SkyDome")
 
-[node name="Goat" type="Node3D" parent="."]
+[node name="Goat" type="Node3D" parent="." unique_id=667676667]
 script = ExtResource("5_goat")
 
-[node name="Herd" type="Node3D" parent="."]
+[node name="Herd" type="Node3D" parent="." unique_id=1832237566]
 script = ExtResource("2_herd")
 
-[node name="Peers" type="Node3D" parent="."]
+[node name="Peers" type="Node3D" parent="." unique_id=793383044]
 script = ExtResource("13_peers")
 
-[node name="Audio" type="Node" parent="."]
+[node name="Audio" type="Node" parent="." unique_id=744529555]
 script = ExtResource("14_audio")
 
-[node name="Bots" type="Node3D" parent="."]
+[node name="Bots" type="Node3D" parent="." unique_id=232005948]
 script = ExtResource("11_bots")
 
-[node name="Terrain" type="MeshInstance3D" parent="."]
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=232268394]
+mesh = SubResource("ArrayMesh_1")
 script = ExtResource("3_terrain")
 
-[node name="CloudLayer" type="MeshInstance3D" parent="."]
+[node name="CloudLayer" type="MeshInstance3D" parent="." unique_id=807409492]
+mesh = SubResource("ArrayMesh_1")
 script = ExtResource("18_clouds")
 
-[node name="Water" type="MeshInstance3D" parent="."]
+[node name="Water" type="MeshInstance3D" parent="." unique_id=489329283]
+mesh = SubResource("ArrayMesh_1")
 script = ExtResource("10_water")
 
-[node name="Splash" type="MultiMeshInstance3D" parent="."]
+[node name="Splash" type="MultiMeshInstance3D" parent="." unique_id=1487563261]
 script = ExtResource("12_splash")
 
-[node name="Grass" type="MultiMeshInstance3D" parent="."]
+[node name="Grass" type="MultiMeshInstance3D" parent="." unique_id=1217894708]
 script = ExtResource("4_grass")
 
-[node name="Explosions" type="Node3D" parent="."]
+[node name="Explosions" type="Node3D" parent="." unique_id=1377580726]
 script = ExtResource("7_explosions")
 
-[node name="Celestial" type="Node3D" parent="."]
+[node name="Celestial" type="Node3D" parent="." unique_id=1920370220]
 script = ExtResource("8_celestial")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=323154216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
 
-[node name="Ui" type="CanvasLayer" parent="."]
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1497678805]
 
-[node name="Rain" type="Control" parent="Ui"]
+[node name="Rain" type="Control" parent="Ui" unique_id=1708564589]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("9_rain")
 
-[node name="Hud" type="Control" parent="Ui"]
+[node name="Hud" type="Control" parent="Ui" unique_id=1447320089]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("6_hud")

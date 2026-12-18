@@ -26,7 +26,7 @@
 #
 # The verdict is the gate's own `OK:`/`FAIL:` line and the exit status only backs it up: a gate that
 # has already printed `OK:` can still die in Godot's *teardown* -- the dummy renderer's "Parameter
-# material is null" storm ends in a crash on 4.7.2 often enough to be known -- and that is the
+# material is null" storm ends in a crash on 4.8 often enough to be known -- and that is the
 # engine's death, after the gate has said what it found. So a `PASS` here is the gate's own word,
 # and a `FAIL` is anything that never gave one. It is why this is safe to run in CI.
 set -eu
@@ -70,7 +70,7 @@ for gate in $gates; do
     verdict=$(grep -E "^(OK|FAIL)" "$log" | tail -n 1)
     # The gate's own last word decides, and the exit status only when it never spoke. `quit(0)` after
     # an `OK:` can still die in Godot's *teardown* -- the dummy renderer's "Parameter material is
-    # null" storm ends in a crash on 4.7.2 often enough to be known -- and that death is the
+    # null" storm ends in a crash on 4.8 often enough to be known -- and that death is the
     # engine's, after the gate has already reported what it found. A gate that fails its own
     # assertions prints `FAIL:`, and one that dies before saying anything (or hangs until the
     # timeout) leaves no verdict at all, so both still fail here.

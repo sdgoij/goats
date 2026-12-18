@@ -14,7 +14,7 @@
 # engine the client runs them on -- and reports the largest disagreement. See
 # `PORT.md` section 9 on why determinism is the port's sharpest risk.
 #
-# ## The `:=` trap (Godot 4.7)
+# ## The `:=` trap (found on Godot 4.7)
 #
 # Every local here is annotated (`var u: float = ...`) instead of inferred
 # (`var u := ...`), and that is not a style choice. `var x := <call to a static

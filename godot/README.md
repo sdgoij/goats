@@ -10,7 +10,7 @@ plan.
 
 | Path | What it is |
 | --- | --- |
-| `project.godot` | The project: Forward+, 4.7, and the glTF import defaults |
+| `project.godot` | The project: Forward+, 4.8, and the glTF import defaults |
 | `goat.gdextension` | Tells Godot to load the library built from `crates/godot` |
 | `addons/goats_godot/bin/` | Where `crates/godot/build.sh` copies the built library (git-ignored) |
 | `assets/goat_animated.glb` | A copy of the repository-root model, so the project is self-contained |
@@ -91,7 +91,7 @@ crates/godot/build.sh            # debug
 crates/godot/build.sh release    # release
 
 # Then, once, so Godot scans the descriptor and registers the library:
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot --import
+godot --headless --path godot --import
 ```
 
 Thirty-six headless gates, all `SceneTree` scripts that exit non-zero on failure. `tools/gates.sh`
@@ -106,43 +106,43 @@ sh godot/tools/gates.sh              # GODOT_BIN=…, GATE_TIMEOUT=… if the de
 
 ```sh
 # The model imports with every clip, bone, surface and texture the game needs.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_model.gd
 
 # The GDExtension loads, registers its classes, and answers from Rust.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_extension.gd
 
 # The embedded engine runs the repository's mods and calls back into the host.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mods.gd
 
 # ...and a mod discovered from **memory** -- the browser's and the editor's source, with no
 # directory behind it -- is validated, run, edited and reloaded through the same parser.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_source.gd
 
 # ...and the *scene* runs them: the runtime `main.gd` wires, the failures the host names in
 # the table the Mods screen draws, and a mod's own verb reaching the console (stage 1).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_scene_mods.gd
 
 # ...and a mod toggles off and on for the session: the Mods screen's own Enable/Disable, the
 # verb and the stream that follow the mod, and the session guard a world mod is refused by
 # (stage 8's `modSetEnabled`).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_toggle.gd
 
 # ...and a *compiled* mod -- one that ships a `.wasm` module and no JavaScript at all -- loads,
 # is driven by the scene's own frame, reports a HUD bar and a wrong-ABI module is refused by name
 # (stage 8's last slice, `ABIv1.md`).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_wasm_mod.gd
 
 # ...and a mod's `goats.gfx` draws become nodes in the world: a cube of its own size where it
 # asked, and the repository's own fatguy glTF imported at runtime, with the tree holding
 # exactly the last frame's draws (stage 1).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_gfx.gd
 
 # ...and a *mod* reads its own identity and the live world back: `goats.api`/`game`/`mod`,
@@ -156,100 +156,100 @@ sh godot/tools/gates.sh              # GODOT_BIN=…, GATE_TIMEOUT=… if the de
 # and the **entities** one mod offers another -- both halves of the first, and the second from
 # a *different* mod's handle -- and a world mod's **streams** against the reference's own
 # derivation (stage 8).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_surface.gd
 
 # ...and a *mod* builds its own geometry: a mesh from flat arrays and an image from its own
 # pixels become an `ArrayMesh` and an `ImageTexture`, wound for this client's culling and
 # placed with an axis-angle rather than a yaw, and `goats.gfx.unload` frees one -- so a mod
 # that generates its shapes reads the API and not the engine's `rl` (stage 8).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_mesh.gd
 
 # ...and a *mod* plays its own sound: a declared asset name resolves to a decoded stream with
 # a length, a name nothing declared answers null, a *built-in* name resolves the same way,
 # and the play reaches a player -- the API's answer to `loadSound`/`playSound`, and the last
 # engine capability either example read (stage 8).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_mod_audio.gd
 
 # Two Godot peers meet over iroh: host, join, roster, chat, goat snapshots -- and then a
 # third joins, so the world a host publishes, a client's adopted snapshot and both
 # directions of a bang (M19e) are all held against the shipping crates. This one brings
 # up real endpoints, so it takes ~20-30 s.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_net.gd
 
 # The *scene's* world payload -- `_world_payload`, which is `net.js`'s six
 # `scene*`/`netWorld*` functions in one place -- field for field against `proto`'s
 # structs, and then through `NetBridge.world`, the method that is the schema check.
 # No socket: this is the half `verify_net.gd` cannot reach.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_hosting.gd
 
 # The heightfield against the JavaScript one (it has to agree with the host).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_terrain.gd
 
 # The drawn ground: the scene's 48x48 grid, its winding, its normals, its drift.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_terrain_mesh.gd
 
 # The sky's curve, the sun's arc, the light and the ambient, against the JS ones.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_sky.gd
 
 # The Sky3D hand-off: the addon is the scene's sky, its clock is the port's, and
 # the weather reaches its cloud covers.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_sky3d.gd
 
 # The meadow: `tuftField`'s 32-bit cell hashes, positions, culls and flags.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_grass.gd
 
 # The meadow as food: the same hash through the eating path, plus the search, a
 # bite and the regrowth window.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_meadow.gd
 
 # The local goat: the gait speeds from the model's own clips, and 2200 frames of a
 # scripted input tape run through the scene's state machine and the port's.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_goat.gd
 
 # The keyboard reaches the goat: the real scene, keys held down the way a real
 # keyboard does it, where the goat ended up, and that a goat standing still poses
 # its idle clip.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_input.gd
 
 # The devices: the minefield's derivation, where a fired device moves, the crater
 # dish -- and a goat standing on a mine, end to end.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_devices.gd
 
 # The weather: 5400 frames of the state machine and the C key, the two bodies over an
 # hour x cloudiness grid, and the rain's pool after every drop has wrapped.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_weather.gd
 
 # The water: a scripted rain history through the table, the depth at five probes, the
 # HUD line, the two bisect handles, the chop's own wind and wave clock -- and that the
 # goat's speed and drain use it.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_water.gd
 
 # The water's surface: the cut that decides which quads can ever be wet, all 2304 of
 # them, and the winding Godot needs to draw them at all.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_water_mesh.gd
 
 # The herd: 3780 frames of `bots.js`'s own AI -- a spawn, a grazing walk and a bite, a
 # shower, a flung bot, a killed one and its respawn, the push-apart, and the water
 # waking a sleeper -- with every bot's position, yaw, phase, timer, mode, satiety,
 # health and clip compared frame for frame.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_bots.gd
 
 # The mirror: what a world snapshot does to the herd a *client* sees. A list is adopted and
@@ -257,7 +257,7 @@ sh godot/tools/gates.sh              # GODOT_BIN=…, GATE_TIMEOUT=… if the de
 # **empty** one is a herd of none (the host's size is a setting, so zero is a legitimate
 # world), and a world that leaves `bots` out keeps what this end has -- which is
 # `netApplyWorld`'s own early return, and the one place the two cases differ.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_herd.gd
 
 # How a fraction through a clip becomes the frame a goat is drawn at: `model.js` `poseModelOn`,
@@ -265,41 +265,41 @@ sh godot/tools/gates.sh              # GODOT_BIN=…, GATE_TIMEOUT=… if the de
 # places that pose a goat (the local one, a bot, a peer and a mirrored bot) and against the
 # loop's own far edge. It is also where the port's spelling of it shows: Godot *stops* a player
 # sought to exactly its length, so the last frame is asked for a hair short of the end.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_pose.gd
 
 # The wake: 120 frames of rings and drops (eighteen of them dry), the two water tests
 # told apart where they disagree, and the grass a deep pool hides against `water.js` and
 # `weather.js`.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_water_wake.gd
 
 # The HUD: `drawHud`'s state word over every move/mode/pause, the status line's composition, the
 # weather line's terms, a bar's fill and the damage pulse's two numbers -- against `goat.js`'s own.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_hud.gd
 
 # The audio: `audio.js`'s variety PRNG, its variant/copy rule, the bang attenuation and the
 # chain, and the two gains the menu will drive -- against `audio.js`'s own.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_audio.gd
 
 # The peers: `net.js`'s mirror of the other *players* -- the one-shot gaits, the role table
 # over every model that could lack a clip, and the three easing lines -- against `net.js`'s own.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_peers.gd
 
 # The reflection: the leaf and its clamp, the wish/promise a build keeps, the setting's own
 # words, what each tier's pass draws, and that the tier reaches the surface's material and
 # the pass under the names the shader actually declares.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_water_reflect.gd
 
 # The console: the shell's ring, line, caret, history, wrap and panel arithmetic against
 # `console.js` and `drawConsole`; the vocabulary's pure rules (`help`, `ctlArg`, `ctlRound`,
 # the wrap, the panel's own numbers) against `ctl.js`; and then the same vocabulary run
 # against the *live* scene, verb by verb (M24).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_console.gd
 
 # The menu: four screens at four viewport sizes against `menu.js`'s own layout arithmetic
@@ -308,18 +308,18 @@ sh godot/tools/gates.sh              # GODOT_BIN=…, GATE_TIMEOUT=… if the de
 # clicked, one real click pushed through the viewport to the scene's own menu — and then every
 # control run against the *live* scene, asserted against the world rather than against the
 # setting (M25).
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_menu.gd
 
 # Voice (M13b): a 440 Hz tone into one host's codec, Opus frames down a real iroh
 # session, and the *same* tone 11 520 samples later out the other -- then the master
 # mute, which silences the samples without silencing the decoding. A microphone cannot
 # be gated, so this is the codec and the wire rather than the two devices themselves.
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --headless --path godot \
+godot --headless --path godot \
     --script res://tools/verify_voice.gd
 ```
 
-All forty pass against Godot 4.7.2 today. Five more need a live session and are run by
+All forty pass against Godot 4.8 today. Five more need a live session and are run by
 `tools/interop.sh` instead: `verify_interop.gd` (join and refuse), `verify_peers_live.gd`
 (two clients, `interop.sh pair`), the herd-death pair — `verify_herd_death.gd` (a client's own
 death and respawn against `goatsd`, `interop.sh death`) and `verify_herd_host.gd` (the same question
@@ -363,7 +363,7 @@ there) and a sun pointing at the sky. `tools/screenshot.gd` renders the scene an
 writes `shot.png`:
 
 ```sh
-"C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --path godot \
+godot --path godot \
     --script res://tools/screenshot.gd --resolution 1280x720
 ```
 
@@ -532,7 +532,7 @@ Windows, and a shell that launches one does not wait for it:
 
 ```sh
 ./dist/goats.console.exe --headless --quit-after 120   # ...`dist/goats` on Linux
-# Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, ...)
+# Initialize godot-rust (API v4.7.stable.official, runtime v4.8.stable.official, ...)
 # offline: no GOATSD_TICKET, so there is no session to mirror
 ```
 

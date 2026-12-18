@@ -757,7 +757,7 @@ cargo test --release -p goats
 sh godot/tools/gates.sh
 ```
 
-`gates.sh` needs a Godot 4.7.2 and finds one itself: `GODOT_BIN` when it is
+`gates.sh` needs a Godot 4.8 and finds one itself: `GODOT_BIN` when it is
 set (a path or a command), then `godot` on `PATH`, then the repository's
 `godot-bin/`, then the usual places a downloaded editor is kept.
 `godot/tools/godot-bin.sh` prints what it would use and why, and setting

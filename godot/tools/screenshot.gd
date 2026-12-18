@@ -1,7 +1,7 @@
 # Render the scene once and save it, so the *picture* can be checked and not only
 # the data.
 #
-#   "C:\Users\T\bin\Godot_v4.7.2-stable_win64.exe" --path godot \
+#   godot --path godot \
 #       --script res://tools/screenshot.gd --resolution 1280x720
 #
 # Writes `res://shot.png` (git-ignored) after 30 frames and quits.

@@ -354,7 +354,7 @@ it, and a `v*` tag does not deploy it either -- the release jobs are separate.
 ## The renderer
 
 Godot's web platform only runs the **Compatibility** (WebGL 2) renderer, and
-Godot 4.7 already makes that the `web` feature's default
+Godot 4.8 already makes that the `web` feature's default
 (`rendering/renderer/rendering_method.web`). The project therefore needs no
 override: `project.godot` carries no renderer keys, and the desktop build keeps
 the engine's own `Forward+` default.
@@ -433,8 +433,8 @@ check on any browser frame that is not the desktop's, and the reflection pass
 Loading the export in a browser prints, in order:
 
 ```
-Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, ...)
-Godot Engine v4.7.2.stable.official...
+Initialize godot-rust (API v4.7.stable.official, runtime v4.8.stable.official, ...)
+Godot Engine v4.8.stable.official...
 OpenGL API OpenGL ES 3.0 (WebGL 2.0) - Compatibility - ...
 Build configuration: Emscripten ..., single-threaded, GDExtension support.
 offline: no GOATSD_TICKET, so there is no session to mirror

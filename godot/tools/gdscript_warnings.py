@@ -50,7 +50,7 @@ def resolve_godot() -> str:
     """
     shell = shutil.which("sh") or shutil.which("bash")
     if shell is None:
-        sys.exit("gdscript_warnings.py: no sh on PATH; set GODOT_BIN to the 4.7.2 executable")
+        sys.exit("gdscript_warnings.py: no sh on PATH; set GODOT_BIN to the 4.8 executable")
     try:
         completed = subprocess.run(
             [shell, str(TOOLS / "godot-bin.sh")],

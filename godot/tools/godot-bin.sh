@@ -29,10 +29,9 @@
 # folder full of downloads.
 #
 # The finding and its version go to stderr, so stdout is the answer. A build that
-# is not 4.7.x is a *warning*, not a refusal: the extension and its gates are
-# built against 4.7.2's API, and a warning here reads better than the gate
-# failures that follow. Exits 1, listing every place it tried, when nothing is
-# found.
+# is not 4.8.x is a *warning*, not a refusal: the extension and its gates are
+# built for Godot 4.8, and a warning here reads better than the gate failures
+# that follow. Exits 1, listing every place it tried, when nothing is found.
 set -eu
 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -43,10 +42,10 @@ report() {
     echo "godot-bin: ${1} (${2})" >&2
     version=$("$1" --version 2>/dev/null | head -1) || version=""
     case "$version" in
-        4.7.*) : ;;
+        4.8.*) : ;;
         "") echo "godot-bin: warning: $1 did not answer --version" >&2 ;;
         *) echo "godot-bin: warning: this is Godot ${version}; the port and its gates are built" \
-               "against 4.7.2's API" >&2 ;;
+               "for Godot 4.8" >&2 ;;
     esac
     printf '%s\n' "$1"
 }
@@ -122,7 +121,7 @@ for path in /usr/bin/godot /usr/local/bin/godot /opt/godot/godot /snap/bin/godot
 done
 
 cat >&2 <<'MESSAGE'
-godot-bin: no Godot found. Either set GODOT_BIN to the 4.7.2 executable, or put
+godot-bin: no Godot found. Either set GODOT_BIN to the 4.8 executable, or put
 one on PATH under the name `godot` (a symlink is enough). Everything tried:
   - godot, godot4, Godot on PATH
   - <repo>/godot-bin/

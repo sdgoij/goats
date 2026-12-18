@@ -81,7 +81,7 @@ window and no engine in them, so a GDExtension links them as-is.
 
 ## 3. What already works (verified)
 
-Three headless gates in `godot/tools/`, all green against Godot 4.7.2.
+Three headless gates in `godot/tools/`, all green against Godot 4.8.
 
 **The model** (`verify_model.gd`): all 14 clips with their exact durations, all
 15 bones (`Root`, `Spine`, `Neck`, `Head`, `Tail`, `LidL`, `LidR` among them),
@@ -95,7 +95,7 @@ scene.
 **The extension** (`verify_extension.gd`):
 
 ```
-Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards strict)
+Initialize godot-rust (API v4.7.stable.official, runtime v4.8.stable.official, safeguards strict)
 class registered: ModHost    extends Node: true
 class registered: NetBridge  extends Node: true
 ModHost.eval_js("1 + 1") -> ok
@@ -103,9 +103,9 @@ NetBridge.poll_events() -> 0 event(s)
 OK: the GDExtension loads and answers from Rust
 ```
 
-So the toolchain question is answered: **godot-rust 0.5.5 supports 4.7** (via its
-`api-4-7` feature, so no Godot binary is needed at build time), the crate links
-as a workspace member, and Godot loads and calls into it. `crates/godot/build.sh`
+So the toolchain question is answered: **godot-rust 0.5.6 supports Godot 4.8**
+(on its `api-4-7` API level, so no Godot binary is needed at build time), the
+crate links as a workspace member, and Godot loads and calls into it. `crates/godot/build.sh`
 builds and stages the library; `godot/goat.gdextension` points at it.
 
 **The mod runtime** (`verify_mods.gd`): the repository's own `mods/`
@@ -1268,7 +1268,7 @@ point is found by **scanning for the largest relief**, because value noise has f
 hard-coded point can be one; and the run is guarded by a **sentinel** -- `_finished`, set at the very
 end of the check -- because GDScript has no `try`, so a runtime error inside one check aborts it and
 leaves the failure it was about to record unrecorded. The first version of this gate compared two
-strings with `String(x)`, which Godot 4.7 rejects for a same-type argument, and the abort printed
+strings with `String(x)`, which Godot 4.7 rejected for a same-type argument (4.8 accepts it), and the abort printed
 `OK` having checked half of what it claims. It is the heightfield's lesson in another place: the
 oracle's *coverage* is a property to assert, not to assume.
 
@@ -1742,7 +1742,7 @@ Stage 2 is independent of everything else and can start immediately.
   A fourth is about a *check* rather than a language feature, and it is the one that nearly shipped
   a lying gate: **a GDScript runtime error inside a `SceneTree` script's check aborts that function
   and leaves the failure it was about to append unappended**, so the gate prints its own `OK`.
-  Godot 4.7 rejects `String(x)` for a `String` argument (`Invalid call 'String' constructor`), so
+  Godot 4.7 rejected `String(x)` for a `String` argument (`Invalid call 'String' constructor`; 4.8 accepts it), so
   the string comparison in `verify_mod_surface.gd` threw out of the middle of the player check and
   the gate reported success having compared nothing. The fix is both small and general: `str(x)`
   rather than a same-type built-in constructor, and a **sentinel** -- a flag set only at the very end
@@ -2280,7 +2280,7 @@ scene's drawing.
 
 ---
 
-*Verified while writing this: Godot 4.7.2 imports `goat_animated.glb` with all
+*Verified while writing this: Godot 4.8 imports `goat_animated.glb` with all
 14 clips, 15 bones, 5 materials and the fleece textures
 (`godot/tools/verify_model.gd`); loads `crates/godot`'s library, registering
 `ModHost` and `NetBridge` (`godot/tools/verify_extension.gd`); discovers the

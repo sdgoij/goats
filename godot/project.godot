@@ -13,7 +13,7 @@ config_version=5
 config/name="Goats"
 config/description="Godot port of the Goats sandbox (see PORT.md)."
 run/main_scene="res://scenes/herd.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 
 [audio]
 

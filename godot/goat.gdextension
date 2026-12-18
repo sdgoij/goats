@@ -9,8 +9,9 @@
 
 ; The symbol `#[gdextension]` generates. Godot dlsyms this from the library.
 entry_symbol = "gdext_rust_init"
-; Built against the 4.7 API (`api-4-7` in `crates/godot/Cargo.toml`).
-compatibility_minimum = "4.7"
+; Built with the 4.7 API level (`api-4-7` in `crates/godot/Cargo.toml`), which
+; godot-rust 0.5.6 runs against Godot 4.8.
+compatibility_minimum = "4.8"
 reloadable = true
 
 [libraries]

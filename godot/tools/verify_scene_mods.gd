@@ -352,9 +352,9 @@ func _check_drawn(world: Object) -> void:
 		if not (child is Node3D):
 			continue
 		var node: Node3D = child
-		# `has_meta` first, then `str`: `get_meta` reports an error for a key that is absent even when
-		# it is handed a default, and `String(x)` is rejected outright for a `String` argument in
-		# Godot 4.7 -- both are `_meta` in `mod_world.gd`, and both were found the hard way.
+		# `has_meta` first, then `str`: `get_meta` reported an error for a key that is absent even when
+		# handed a default, and `String(x)` was rejected for a `String` argument, through Godot 4.7
+		# (4.8 accepts both) -- the guards are `_meta` in `mod_world.gd`, and were found the hard way.
 		if not node.has_meta("mod_kind") or str(node.get_meta("mod_kind")) != "model-mesh":
 			continue
 		if _meshes_under(node) > 0:

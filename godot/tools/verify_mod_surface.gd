@@ -77,8 +77,8 @@
 # and leaves the failure it was about to record unrecorded -- a gate that would print `OK` having
 # checked half of what it claims. `_finished` is set at the very end of `_check`, and a run that
 # does not reach it is a failure no matter what else it managed to assert. This bit once: the first
-# version of this file compared two strings with `String(x)`, which Godot 4.7 rejects for a
-# same-type argument, and the abort printed `OK`.
+# version of this file compared two strings with `String(x)`, which Godot 4.7 rejected for a
+# same-type argument (4.8 accepts it), and the abort printed `OK`.
 extends SceneTree
 
 ## The probe, evaluated in the mod realm through the host's own `eval_js`. It registers a console
